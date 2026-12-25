@@ -1,0 +1,37 @@
+<!--
+SPDX-FileCopyrightText: 2026 SyuanTsai
+SPDX-License-Identifier: Apache-2.0
+-->
+
+# SyuanTsai-Skill-Engineering
+
+SyuanTsai 個人的 Skill Engineering 工具組，用來撰寫、檢查與維護 Agent Skill。
+
+A personal Skill Engineering toolkit for writing, reviewing, and maintaining Agent Skills.
+
+> 狀態：剛建立，尚未收錄任何 Skill。
+
+## 與課程的關係
+
+作者學習水球軟體學院《AI x BDD：規格驅動全自動開發術》課程後，參考其中的觀念，依自己的工作方式建立了這個客製化版本。
+
+「客製化」是指工具組依作者自己的需求設計，不是課程教材的改編版或替代品。
+
+- 這是個人獨立作品，與水球軟體學院及課程講師沒有隸屬、合作或背書關係。
+- Skill 的流程、文字與範例由作者自行撰寫。
+- 課程的著作權屬於原權利人。想學習課程內容，請洽課程官方。
+
+This is an independent personal project, informed by concepts the author learned in the course above. It is not affiliated with or endorsed by the course provider, and it is not an adaptation of the course materials.
+
+## 不收錄的內容
+
+- 課程原文、逐字稿、prompt、程式碼與章節結構
+- 課程內容的摘要、筆記或改寫，包括由 AI 整理的版本
+- 透過課程 MCP 取得的任何內容
+- 沒有授權條款的第三方檔案或段落
+
+## 授權
+
+除另有標示外，本儲存庫的原創內容採用 [Apache-2.0](LICENSE) 授權。這項授權不涵蓋課程內容，也不授予任何第三方名稱或商標的使用權。
+
+日後若收錄開源專案的內容，會保留原本的著作權與授權聲明，並標示來源及修改過的檔案。
