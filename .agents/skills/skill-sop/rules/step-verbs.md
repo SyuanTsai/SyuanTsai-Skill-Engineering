@@ -95,11 +95,11 @@ Bad Example：
 
 Good Example：
 
-步驟寫出對象與條件，餐費上限只留在報銷規則。
+步驟寫出要做什麼與對象，餐費上限只留在報銷規則。
 
 ```markdown
 - 1-1. `READ` 讀取報銷單與收據。
-- 1-2. `THINK` 依[報銷規則](rules/expense.md)，判斷每個項目通過或退回；若收據有缺，回到 1-1。
+- 1-2. `THINK` 依[報銷規則](rules/expense.md)，判斷每個項目通過或退回。
 ```
 
 Bad Example：
@@ -108,5 +108,5 @@ Bad Example：
 
 ```markdown
 - 1-1. `READ` 讀取報銷單與收據。
-- 1-2. `THINK` 依[報銷規則](rules/expense.md)，判斷每個項目通過或退回，餐費每人上限 300 元；若收據有缺，回到 1-1。
+- 1-2. `THINK` 依[報銷規則](rules/expense.md)，判斷每個項目通過或退回，餐費每人上限 300 元。
 ```
