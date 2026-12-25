@@ -7,7 +7,7 @@ description: 規範 SKILL.md 的 SOP 格式。新增、修改或刪除 Skill 的
 
 ## Phase 1 -- 編寫 SOP
 
-- 1-1. `READ` 若目標 Skill 已存在，讀取其 `SKILL.md`。
+- 1-1. `READ` 若目標 Skill 已存在，讀取其 `SKILL.md` 與連結的規則檔。
 - 1-2. `THINK` 依[階段規則](rules/phases.md)與[動詞規則](rules/step-verbs.md)，將目標 Skill 的流程整理成 Phase 與步驟。
 - 1-3. `WRITE` 依[流程範本](templates/sop.md)與[流程範例](templates/sop.example.md)，撰寫或修改目標 Skill 的 SOP。
 
