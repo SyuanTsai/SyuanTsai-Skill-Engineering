@@ -7,7 +7,7 @@ description: 規範 Skill 規則檔（rules/*.md）的格式。撰寫規則檔�
 
 ## Phase 1 -- 編寫規則
 
-- 1-1. `READ` 若目標規則檔已存在，讀取該檔案。
+- 1-1. `READ` 若目標 Skill 已有規則檔，讀取全部規則檔。
 - 1-2. `THINK` 依[強制程度](rules/rule-level.md)，將內容整理成一條或多條 Rule，並決定各自的 Level。
 - 1-3. `WRITE` 依[規則檔格式](rules/rule-format.md)，撰寫或修改規則檔。
 
