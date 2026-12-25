@@ -36,7 +36,7 @@ This is an independent personal project, informed by concepts the author learned
 
 ### 為什麼排除 Anthropic
 
-這項排除只針對 Anthropic 在 2026 年 12 月 18 日[宣布的限制](https://www.anthropic.com/news/expanding-safeguards-ai-research)：從下一個 Opus 模型開始，封鎖 LLM 預訓練研究。
+採用這項排除的唯一原因，是 Anthropic 在 2026 年 12 月 18 日[宣布的限制](https://www.anthropic.com/news/expanding-safeguards-ai-research)：從下一個 Opus 模型開始，封鎖 LLM 預訓練研究。排除的確切範圍以 [LICENSE](LICENSE) 第 10 條為準。
 
 ### 何時恢復為 Apache-2.0
 
