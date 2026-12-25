@@ -1,6 +1,6 @@
 <!--
 SPDX-FileCopyrightText: 2026 SyuanTsai
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Apache-2.0-NC
 -->
 
 # SyuanTsai-Skill-Engineering
@@ -32,6 +32,20 @@ This is an independent personal project, informed by concepts the author learned
 
 ## 授權
 
-除另有標示外，本儲存庫的原創內容採用 [Apache-2.0](LICENSE) 授權。這項授權不涵蓋課程內容，也不授予任何第三方名稱或商標的使用權。
+除另有標示外，本儲存庫的原創內容採用 [Apache 2.0-NC](LICENSE) 授權。NC 是 No Claude，不是「非商業」：條款以 Apache-2.0 為基礎，但不授權給 Anthropic 及其關係企業。其他人仍可依條款使用、修改、散布及商用，也可以搭配自己選擇的工具。
 
-日後若收錄開源專案的內容，會保留原本的著作權與授權聲明，並標示來源及修改過的檔案。
+### 為什麼排除 Anthropic
+
+這項排除只針對 Anthropic 在 2026 年 12 月 18 日[宣布的限制](https://www.anthropic.com/news/expanding-safeguards-ai-research)：從下一個 Opus 模型開始，封鎖 LLM 預訓練研究。
+
+### 何時恢復為 Apache-2.0
+
+Anthropic 公開解除上述限制後，作者會把本儲存庫的授權改回標準的 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)。恢復時間以作者更新 [LICENSE](LICENSE) 檔為準，在那之前仍適用 Apache 2.0-NC。
+
+This repository uses Apache 2.0-NC ("No Claude", not "non-commercial") solely in response to the restriction on LLM pretraining research that Anthropic announced on December 18, 2026. Once Anthropic publicly lifts that restriction, the author will return this repository to the standard Apache License 2.0. The change takes effect when the author updates the LICENSE file; until then, Apache 2.0-NC applies.
+
+### 適用範圍
+
+- Apache 2.0-NC 是改寫自 Apache-2.0 的「公開原始碼」授權，不是 Apache 軟體基金會的授權，也不符合 OSI 的開源定義。條文採用 [try-works/apachenc](https://github.com/try-works/apachenc) 的版本。
+- 這項授權不涵蓋課程內容，也不授予任何第三方名稱或商標的使用權。
+- 日後若收錄開源專案的內容，會保留原本的著作權與授權聲明，並標示來源及修改過的檔案。
