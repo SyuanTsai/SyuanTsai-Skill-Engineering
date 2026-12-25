@@ -1,23 +1,25 @@
 # 規則檔格式
 
-## Rule 1：每條規則依固定順序撰寫
+## Rule SR-1：每條規則依固定順序撰寫
 
 Level：Must
 
-1. `## Rule {編號}：{規則名稱}`
+每條規則都必須包含下列五個部分，並依序撰寫，不可缺少或調換：
+
+1. 規則名稱，寫成 `## Rule {縮寫}-{編號}：{規則名稱}`
 2. `Level`
-3. 說明，可用清單、表格或程式碼區塊。
+3. 規則說明
 4. `Good Example：`
 5. `Bad Example：`
 
-兩個範例都要有。標籤各自獨立一行，下面先寫一句說明，再放範例。
+兩個範例的標籤都必須獨立一行，下面先寫一句範例說明，再放範例。
 
 Good Example：
 
 退回報銷單的規則依序寫齊五個部分。
 
 ````markdown
-## Rule 1：退回時必須寫出原因
+## Rule ER-1：退回時必須寫出原因
 
 Level：Must
 
@@ -45,7 +47,7 @@ Bad Example：
 退回報銷單的規則少了 Bad Example 區塊。
 
 ````markdown
-## Rule 1：退回時必須寫出原因
+## Rule ER-1：退回時必須寫出原因
 
 Level：Must
 
@@ -60,7 +62,7 @@ Good Example：
 ```
 ````
 
-## Rule 2：範例本體放進程式碼區塊
+## Rule SR-2：範例本體放進程式碼區塊
 
 Level：Must
 
@@ -92,7 +94,7 @@ Good Example：
 餐費：退回，因為每人申請 350 元，超過 300 元的上限。
 ````
 
-## Rule 3：Level 只填值，不重複解釋意思
+## Rule SR-3：Level 只填值，不重複解釋意思
 
 Level：Must
 
@@ -103,7 +105,7 @@ Good Example：
 節錄退回報銷單的規則，Level 只填 Must。
 
 ```markdown
-## Rule 1：退回時必須寫出原因
+## Rule ER-1：退回時必須寫出原因
 
 Level：Must
 ```
@@ -113,7 +115,29 @@ Bad Example：
 節錄退回報銷單的規則，Level 又解釋了 Must 的意思。
 
 ```markdown
-## Rule 1：退回時必須寫出原因
+## Rule ER-1：退回時必須寫出原因
 
 Level：Must（一定要遵守）
+```
+
+## Rule SR-4：規則編號由縮寫與編號組成
+
+Level：Must
+
+縮寫取 Skill 名稱各單字的字首，例如 `skill-rule` 是 `SR`。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
+
+Good Example：
+
+節錄 `expense-review` 的規則，編號帶有 Skill 的縮寫。
+
+```markdown
+## Rule ER-1：退回時必須寫出原因
+```
+
+Bad Example：
+
+節錄 `expense-review` 的規則，編號沒有縮寫，和其他 Skill 的 Rule 1 分不清楚。
+
+```markdown
+## Rule 1：退回時必須寫出原因
 ```
