@@ -1,26 +1,72 @@
-# 強制程度規則
+# 強制程度
 
-## Rule 1：每條 Rule 依實際的強制程度標示一個 Level
+## Rule 1：`Must` 用於一定要遵守的規則
 
 Level：Must
 
-- `Must`：一定要遵守。
-- `Should`：預設遵守，有明確理由才能不照做。
-- `May`：可以選用。
+不照做就是違反規則。
 
 Good Example：
 
-退回原因一定要寫，收據預設依日期排列，項目編號可自行決定要不要註記。
+節錄退回原因規則，必填的原因標成 Must。
 
 ```markdown
 ## Rule 1：退回時必須寫出原因
 
 Level：Must
+```
 
-## Rule 2：收據預設依日期排列，為了逐項核對可改依報銷單的項目順序排列
+Bad Example：
+
+節錄退回原因規則，必填的原因卻標成 May。
+
+```markdown
+## Rule 1：退回時必須寫出原因
+
+Level：May
+```
+
+## Rule 2：`Should` 用於預設遵守，有明確理由才能不照做的規則
+
+Level：Must
+
+不照做時，要說明理由。
+
+Good Example：
+
+節錄收據排列規則，預設的排法標成 Should。
+
+```markdown
+## Rule 2：收據預設依日期排列
 
 Level：Should
 
+為了逐項核對，可改依報銷單的項目順序排列。
+```
+
+Bad Example：
+
+節錄收據排列規則，預設的排法卻標成 Must。
+
+```markdown
+## Rule 2：收據預設依日期排列
+
+Level：Must
+
+為了逐項核對，可改依報銷單的項目順序排列。
+```
+
+## Rule 3：`May` 用於可以選用的規則
+
+Level：Must
+
+沒有採用也不算違反規則。
+
+Good Example：
+
+節錄收據註記規則，選填的項目編號標成 May。
+
+```markdown
 ## Rule 3：可在收據上註記報銷單的項目編號
 
 Level：May
@@ -28,17 +74,9 @@ Level：May
 
 Bad Example：
 
-必填的退回原因標成 May，預設的排列方式標成 Must，選填的項目編號標成 Should。
+節錄收據註記規則，選填的項目編號卻標成 Should。
 
 ```markdown
-## Rule 1：退回時必須寫出原因
-
-Level：May
-
-## Rule 2：收據預設依日期排列，為了逐項核對可改依報銷單的項目順序排列
-
-Level：Must
-
 ## Rule 3：可在收據上註記報銷單的項目編號
 
 Level：Should
