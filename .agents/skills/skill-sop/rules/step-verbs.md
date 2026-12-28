@@ -1,6 +1,6 @@
 # 步驟動詞規則
 
-## Rule SSop-3：每步從四個動詞選一個開頭，且只做一件主要的事
+## Rule S-SOP-3：每步從四個動詞選一個開頭，且只做一件主要的事
 
 Level：Must
 
@@ -30,7 +30,7 @@ Bad Example：
 - 1-1. READ 讀取 `orders.csv`、判斷哪些訂單要列入、產生報表並撰寫摘要。
 ```
 
-## Rule SSop-4：每一步都是要執行的動作
+## Rule S-SOP-4：每一步都是要執行的動作
 
 Level：Must
 
@@ -55,7 +55,7 @@ Bad Example：
 - 1-3. `THINK` 判斷每個項目通過或退回。
 ```
 
-## Rule SSop-5：`READ` 只取得尚未提供或需要重新確認的資訊
+## Rule S-SOP-5：`READ` 只取得尚未提供或需要重新確認的資訊
 
 Level：Must
 
@@ -78,7 +78,7 @@ Bad Example：
 - 1-2. `READ` 讀取 `config.json`。
 ```
 
-## Rule SSop-6：規則檔與範本在用到的那一步才讀取
+## Rule S-SOP-6：規則檔與範本在用到的那一步才讀取
 
 Level：Must
 
@@ -103,7 +103,7 @@ Bad Example：
 - 1-3. `WRITE` 修正 `draft.md` 的用語。
 ```
 
-## Rule SSop-7：規則檔已有的內容，步驟不重複寫
+## Rule S-SOP-7：規則檔已有的內容，步驟不重複寫
 
 Level：Must
 
