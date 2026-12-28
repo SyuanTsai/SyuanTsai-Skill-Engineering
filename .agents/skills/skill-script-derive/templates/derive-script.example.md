@@ -8,14 +8,14 @@
 
 ```markdown
 - 1-2. `THINK` 依[報銷規則](rules/expense.md)，判斷每個項目通過或退回。
-- 1-3. `THINK` 若所有項目都通過，按報銷單 `expenses.csv` 的 `category` 欄分組，加總各類別的 `amount` 欄金額。
+- 1-3. `THINK` 若所有項目都通過，按報銷單的 `category` 欄分組，加總各類別的 `amount` 欄金額。
 ```
 
 ### After
 
 ```markdown
 - 1-2. `THINK` 依[報銷規則](rules/expense.md)，判斷每個項目通過或退回。
-- 1-3. `DELEGATE` 若所有項目都通過，用 `uv run --script scripts/sum_expenses.py expenses.csv` 加總報銷單各類別的金額。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
+- 1-3. `DELEGATE` 若所有項目都通過，在本 Skill 的資料夾用 `uv run --script scripts/sum_expenses.py <報銷單的完整路徑>` 加總報銷單各類別的金額。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
 ```
 
 [/skill-script-form](../../skill-script-form/SKILL.md) 將加總各類別金額的腳本寫入 `scripts/sum_expenses.py`。

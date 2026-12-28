@@ -13,5 +13,5 @@ description: 規範 Skill 腳本檔（scripts/*.py）的格式與 SOP 步驟呼�
 
 ## Phase 2 -- 檢查腳本
 
-- 2-1. `DELEGATE` 依[腳本步驟格式](rules/script-step.md)，用 `uv run --script scripts/{檔名}.py` 傳入測試資料，實際執行腳本。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
+- 2-1. `DELEGATE` 依[腳本步驟格式](rules/script-step.md)，在目標 Skill 的資料夾用 `uv run --script scripts/{檔名}.py` 傳入測試資料，實際執行腳本。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
 - 2-2. `THINK` 對照腳本檔格式與預期輸出，確認腳本格式與執行結果都符合；若有不符，回到 1-2。
