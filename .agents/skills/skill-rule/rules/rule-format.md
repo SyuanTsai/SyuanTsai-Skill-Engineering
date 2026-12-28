@@ -124,22 +124,25 @@ Level：Must（一定要遵守）
 
 Level：Must
 
-縮寫由 Skill 名稱第一個單字的字首，加上其餘各單字的前三碼組成；每段首字母大寫、其餘小寫，直接相連，例如 `skill-rule` 是 `SRul`。名稱有三個以上單字時，最後一個單字只取字首，前面加 `-`，例如 `skill-rule-derive` 是 `SRul-D`。不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
+編號寫成「縮寫-數字」，縮寫取自 Skill 名稱：
+
+- **兩個單字**：第一個取 1 個字母，第二個取 3 個字母。`expense-review` 是 `ERev`。
+- **三個單字以上**：第一個取 1 個字母，中間各取 3 個字母，最後一個取 1 個字母並在前面加 `-`。`skill-rule-derive` 是 `SRul-D`。
+
+不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
 
 Good Example：
 
-每行依序是 Skill 名稱、縮寫與規則標題，兩個單字和三個單字的名稱各一例。
+`skill-rule-derive` 的第 1 條規則，從編號就看得出屬於哪個 Skill。
 
-```text
-expense-review    → ERev   → ## Rule ERev-1：退回時必須寫出原因
-skill-rule-derive → SRul-D → ## Rule SRul-D-1：只展開指定的步驟
+```markdown
+## Rule SRul-D-1：只展開指定的步驟
 ```
 
 Bad Example：
 
-第一行沒有縮寫，和其他 Skill 的 Rule 1 分不清楚；第二行的最後一個單字沒有只取字首。
+同一條規則，編號沒有縮寫，看不出屬於哪個 Skill。
 
-```text
-expense-review    → （無）  → ## Rule 1：退回時必須寫出原因
-skill-rule-derive → SRulDer → ## Rule SRulDer-1：只展開指定的步驟
+```markdown
+## Rule 1：只展開指定的步驟
 ```
