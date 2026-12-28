@@ -124,7 +124,7 @@ Level：Must（一定要遵守）
 
 Level：Must
 
-縮寫由 Skill 名稱前面各單字的字首，加上 `-` 與最後一個單字的前三碼組成，例如 `skill-rule` 是 `S-RUL`。不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
+縮寫由 Skill 名稱第一個單字的字首，加上其餘各單字的前三碼組成，並以 `-` 連接，例如 `skill-rule` 是 `S-RUL`，`skill-derive-rule` 是 `S-DER-RUL`。不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
 
 Good Example：
 
