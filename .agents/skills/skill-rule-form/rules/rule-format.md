@@ -1,6 +1,6 @@
 # 規則檔格式
 
-## Rule SF-RUL-1：每條規則依固定順序撰寫
+## Rule SR-FOR-1：每條規則依固定順序撰寫
 
 Level：Must
 
@@ -62,7 +62,7 @@ Good Example：
 ```
 ````
 
-## Rule SF-RUL-2：範例本體放進程式碼區塊
+## Rule SR-FOR-2：範例本體放進程式碼區塊
 
 Level：Must
 
@@ -94,7 +94,7 @@ Good Example：
 餐費：退回，因為每人申請 350 元，超過 300 元的上限。
 ````
 
-## Rule SF-RUL-3：Level 只填值，不重複解釋意思
+## Rule SR-FOR-3：Level 只填值，不重複解釋意思
 
 Level：Must
 
@@ -120,11 +120,11 @@ Bad Example：
 Level：Must（一定要遵守）
 ```
 
-## Rule SF-RUL-4：規則編號由縮寫與編號組成
+## Rule SR-FOR-4：規則編號由縮寫與編號組成
 
 Level：Must
 
-縮寫由 Skill 名稱前面各單字的字首，加上 `-` 與最後一個單字的前三碼組成，例如 `skill-form-rule` 是 `SF-RUL`。不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
+縮寫由 Skill 名稱前面各單字的字首，加上 `-` 與最後一個單字的前三碼組成，例如 `skill-rule-form` 是 `SR-FOR`。不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
 
 Good Example：
 

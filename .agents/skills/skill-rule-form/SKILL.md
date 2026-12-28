@@ -1,5 +1,5 @@
 ---
-name: skill-form-rule
+name: skill-rule-form
 description: 規範 Skill 規則檔（rules/*.md）的格式。撰寫規則檔，或調整其中的規則與範例時使用。
 ---
 

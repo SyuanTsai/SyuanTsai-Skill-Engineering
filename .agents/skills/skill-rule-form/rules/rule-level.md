@@ -1,6 +1,6 @@
 # 強制程度
 
-## Rule SF-RUL-5：`Must` 用於一定要遵守的規則
+## Rule SR-FOR-5：`Must` 用於一定要遵守的規則
 
 Level：Must
 
@@ -26,7 +26,7 @@ Bad Example：
 Level：May
 ```
 
-## Rule SF-RUL-6：`Should` 用於預設遵守，有明確理由才能不照做的規則
+## Rule SR-FOR-6：`Should` 用於預設遵守，有明確理由才能不照做的規則
 
 Level：Must
 
@@ -56,7 +56,7 @@ Level：Must
 為了逐項核對，可改依報銷單的項目順序排列。
 ```
 
-## Rule SF-RUL-7：`May` 用於可以選用的規則
+## Rule SR-FOR-7：`May` 用於可以選用的規則
 
 Level：Must
 
