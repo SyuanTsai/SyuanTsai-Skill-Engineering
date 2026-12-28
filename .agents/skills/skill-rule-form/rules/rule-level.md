@@ -1,6 +1,6 @@
 # 強制程度
 
-## Rule SRul-5：`Must` 用於一定要遵守的規則
+## Rule SRul-F-5：`Must` 用於一定要遵守的規則
 
 Level：Must
 
@@ -26,7 +26,7 @@ Bad Example：
 Level：May
 ```
 
-## Rule SRul-6：`Should` 用於預設遵守，有明確理由才能不照做的規則
+## Rule SRul-F-6：`Should` 用於預設遵守，有明確理由才能不照做的規則
 
 Level：Must
 
@@ -56,7 +56,7 @@ Level：Must
 為了逐項核對，可改依報銷單的項目順序排列。
 ```
 
-## Rule SRul-7：`May` 用於可以選用的規則
+## Rule SRul-F-7：`May` 用於可以選用的規則
 
 Level：Must
 

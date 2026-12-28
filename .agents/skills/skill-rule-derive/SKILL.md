@@ -1,5 +1,5 @@
 ---
-name: skill-derive-rule
+name: skill-rule-derive
 description: 當使用者指定既有 Skill 的某個 SOP 步驟，想展開或追加該步驟要遵守的規則時，使用此 Skill，讓規則檔在執行該步驟時才載入。
 ---
 
@@ -13,7 +13,7 @@ description: 當使用者指定既有 Skill 的某個 SOP 步驟，想展開或�
 
 ## Phase 2 -- 展開規則
 
-- 2-1. `DELEGATE` 將指定步驟、判斷標準與規則檔路徑交給 [/skill-rule](../skill-rule/SKILL.md)，新增或修訂規則，已有相同規則則不重複新增。
+- 2-1. `DELEGATE` 將指定步驟、判斷標準與規則檔路徑交給 [/skill-rule-form](../skill-rule-form/SKILL.md)，新增或修訂規則，已有相同規則則不重複新增。
 - 2-2. `DELEGATE` 若缺少引用或步驟仍重複規則細節，交給 [/skill-sop](../skill-sop/SKILL.md) 只修改指定步驟，保留原動作、對象與執行條件，改在該步驟直接引用規則檔。
 
 ## Phase 3 -- 檢查展開結果
