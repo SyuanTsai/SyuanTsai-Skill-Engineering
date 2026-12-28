@@ -124,20 +124,25 @@ Level：Must（一定要遵守）
 
 Level：Must
 
-縮寫由 Skill 名稱前面各單字的字首，加上 `-` 與最後一個單字的前三碼組成，例如 `skill-rule` 是 `S-RUL`。不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
+編號寫成「縮寫-數字」，縮寫取自 Skill 名稱：
+
+- **兩個單字**：第一個取 1 個字母，第二個取 3 個字母。`expense-review` 是 `ERev`。
+- **三個單字以上**：第一個取 1 個字母，中間各取 3 個字母，最後一個取 1 個字母並在前面加 `-`。`skill-rule-derive` 是 `SRul-D`。
+
+不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始，不同規則檔也不可重複。
 
 Good Example：
 
-節錄 `expense-review` 的規則，編號帶有 Skill 的縮寫。
+`skill-rule-derive` 的第 1 條規則，從編號就看得出屬於哪個 Skill。
 
 ```markdown
-## Rule E-REV-1：退回時必須寫出原因
+## Rule SRul-D-1：只展開指定的步驟
 ```
 
 Bad Example：
 
-節錄 `expense-review` 的規則，編號沒有縮寫，和其他 Skill 的 Rule 1 分不清楚。
+同一條規則，編號沒有縮寫，看不出屬於哪個 Skill。
 
 ```markdown
-## Rule 1：退回時必須寫出原因
+## Rule 1：只展開指定的步驟
 ```
