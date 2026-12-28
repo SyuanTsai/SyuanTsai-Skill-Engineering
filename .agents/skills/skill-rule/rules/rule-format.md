@@ -128,16 +128,18 @@ Level：Must
 
 Good Example：
 
-節錄 `expense-review` 的規則，編號帶有 Skill 的縮寫。
+每行依序是 Skill 名稱、縮寫與規則標題，兩個單字和三個單字的名稱各一例。
 
-```markdown
-## Rule ERev-1：退回時必須寫出原因
+```text
+expense-review    → ERev   → ## Rule ERev-1：退回時必須寫出原因
+skill-rule-derive → SRul-D → ## Rule SRul-D-1：只展開指定的步驟
 ```
 
 Bad Example：
 
-節錄 `expense-review` 的規則，編號沒有縮寫，和其他 Skill 的 Rule 1 分不清楚。
+第一行沒有縮寫，和其他 Skill 的 Rule 1 分不清楚；第二行的最後一個單字沒有只取字首。
 
-```markdown
-## Rule 1：退回時必須寫出原因
+```text
+expense-review    → （無）  → ## Rule 1：退回時必須寫出原因
+skill-rule-derive → SRulDer → ## Rule SRulDer-1：只展開指定的步驟
 ```
