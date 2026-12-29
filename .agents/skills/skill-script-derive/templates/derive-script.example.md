@@ -31,7 +31,6 @@ import sys
 from collections import defaultdict
 from decimal import Decimal
 
-sys.stdout.reconfigure(encoding="utf-8")
 totals = defaultdict(Decimal)
 with open(sys.argv[1], encoding="utf-8-sig", newline="") as source:
     for row in csv.DictReader(source):

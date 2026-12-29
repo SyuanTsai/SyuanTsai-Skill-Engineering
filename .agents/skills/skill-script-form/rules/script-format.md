@@ -27,29 +27,56 @@ Bad Example：
 import openpyxl
 ```
 
-## Rule SScr-F-2：腳本的輸出固定使用 UTF-8
+## Rule SScr-F-2：輸入與輸出都要明確
 
 Level：Must
 
-Windows 的輸出編碼可能不是 UTF-8，遇到無法編碼的字元會中斷。輸出前先將編碼設為 UTF-8。
+要處理的檔案與數值從命令列參數傳入。結果印到標準輸出，或寫入參數指定的檔案。
 
 Good Example：
 
-印出報銷類別前，先將標準輸出設為 UTF-8。
+報銷單的路徑從參數傳入，每次都能處理不同的檔案。
 
 ```python
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8")
-print("交通費")
+source = sys.argv[1]
 ```
 
 Bad Example：
 
-直接用預設編碼印出報銷類別。
+報銷單的路徑寫死在腳本裡，換一份檔案就讀不到。
 
 ```python
 import sys
 
-print("交通費")
+source = "expenses.csv"
+```
+
+## Rule SScr-F-3：腳本不依賴特定作業系統的 shell
+
+Level：Must
+
+檔案與路徑的操作用 Python 內建功能完成，不呼叫只有部分系統才有的 shell 指令。
+
+Good Example：
+
+用 Python 內建功能複製報銷單，三個系統都能執行。
+
+```python
+import shutil
+import sys
+
+shutil.copy(sys.argv[1], sys.argv[2])
+```
+
+Bad Example：
+
+用 `cp` 指令複製報銷單，Windows 的命令提示字元沒有這個指令。
+
+```python
+import subprocess
+import sys
+
+subprocess.run(f'cp "{sys.argv[1]}" "{sys.argv[2]}"', shell=True, check=True)
 ```
