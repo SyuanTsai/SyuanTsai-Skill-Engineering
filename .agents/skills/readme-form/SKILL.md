@@ -8,11 +8,11 @@ description: 規範專案 README.md 的固定結構。新增、改寫或整理 R
 ## Phase 1 -- 整理內容
 
 - 1-1. `READ` 讀取能確認專案用途、用法、結構、驗證方式與授權的檔案；若已有 `README.md`，一併讀取。
-- 1-2. `THINK` 依[內容規則](rules/readme-content.md)，將內容分配到 [README 範本](templates/README.md)的各節。
+- 1-2. `THINK` 依[內容規則](rules/readme-content.md)，將內容分配到 [README 範本](templates/readme.md)的各節。
 
 ## Phase 2 -- 撰寫 README
 
-- 2-1. `WRITE` 複製 [README 範本](templates/README.md)的內容到專案的 `README.md`，並參考[填好的範例](templates/README.example.md)填寫。
+- 2-1. `WRITE` 複製 [README 範本](templates/readme.md)的內容到專案的 `README.md`，並參考[填好的範例](templates/readme.example.md)填寫。
 
 ## Phase 3 -- 檢查結果
 
