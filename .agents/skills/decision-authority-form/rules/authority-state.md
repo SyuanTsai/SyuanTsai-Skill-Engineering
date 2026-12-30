@@ -55,25 +55,3 @@ Bad Example：
 ```text
 Doc 定為 300 元，Jira 定為 400 元。採用 400 元。
 ```
-
-## Rule DAut-F-3：待看清單按權重由低到高排列
-
-Level：Must
-
-待看清單只在對話中顯示，不存檔。排除 Hum 和 Hum+AI，其餘從權重最低的 AI 開始列。
-
-Good Example：
-
-先列 AI 自行補的收據要求，再列有依據的餐費上限。
-
-```text
-收據要求（AI）→ 餐費上限（Jira）
-```
-
-Bad Example：
-
-清單混入人決定的交通費規則。
-
-```text
-收據要求（AI）→ 交通費規則（Hum）
-```
