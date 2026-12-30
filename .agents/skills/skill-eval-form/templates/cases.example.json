@@ -1,0 +1,19 @@
+{
+  "target": "expense-review",
+  "agents": ["claude", "codex"],
+  "runs": 3,
+  "cases": [
+    {
+      "id": "review",
+      "prompt": "兩人午餐共 700 元，收據已附，幫我審核這筆報銷。",
+      "should_trigger": true,
+      "expected": "退回餐費，指出每人 350 元超過 300 元上限。"
+    },
+    {
+      "id": "split",
+      "prompt": "兩人午餐共 700 元，填報銷單時每人要填多少？",
+      "should_trigger": false,
+      "expected": ""
+    }
+  ]
+}

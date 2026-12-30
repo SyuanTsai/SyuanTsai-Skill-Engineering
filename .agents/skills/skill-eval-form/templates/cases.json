@@ -1,0 +1,13 @@
+{
+  "target": "{Skill 名稱}",
+  "agents": ["{claude 或 claude:模型名稱}", "{codex 或 codex:模型名稱}"],
+  "runs": {每個案例每個 AI 的執行次數},
+  "cases": [
+    {
+      "id": "{案例代號}",
+      "prompt": "{使用者的話}",
+      "should_trigger": {該載入填 true，否則填 false},
+      "expected": "{預期結果，只檢驗載入時留空}"
+    }
+  ]
+}
