@@ -35,7 +35,7 @@ Level：Must
 
 Good Example：
 
-報銷單的路徑從參數傳入，每次都能處理不同的檔案。
+節錄讀取報銷單的腳本，路徑從參數傳入，每次都能處理不同的檔案。
 
 ```python
 import sys
@@ -45,7 +45,7 @@ source = sys.argv[1]
 
 Bad Example：
 
-報銷單的路徑寫死在腳本裡，換一份檔案就讀不到。
+節錄讀取報銷單的腳本，路徑寫死，換一份檔案就讀不到。
 
 ```python
 import sys
@@ -61,7 +61,7 @@ Level：Must
 
 Good Example：
 
-用 Python 內建功能複製報銷單，三個系統都能執行。
+節錄複製報銷單的腳本，用 Python 內建功能，三個系統都能執行。
 
 ```python
 import shutil
@@ -72,7 +72,7 @@ shutil.copy(sys.argv[1], sys.argv[2])
 
 Bad Example：
 
-用 `cp` 指令複製報銷單，Windows 的命令提示字元沒有這個指令。
+節錄複製報銷單的腳本，使用 Windows 命令提示字元沒有的 `cp` 指令。
 
 ```python
 import subprocess

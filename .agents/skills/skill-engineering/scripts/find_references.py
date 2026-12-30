@@ -4,11 +4,14 @@
 # ///
 
 import json
+import os
 import re
+import stat
 import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv"}
 FENCE = re.compile(r"^\s*(`{3,})(.*)$")
 INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
 LINK = re.compile(
@@ -38,8 +41,33 @@ def missing_links(path, lines):
                 yield number, link
 
 
+def skip_subdir(path):
+    if path.name in SKIP_DIRS:
+        return True
+    if os.name != "nt":
+        return False
+    # os.walk 預設略過符號連結，但仍可能進入 Windows junction。
+    try:
+        return path.lstat().st_reparse_tag == stat.IO_REPARSE_TAG_MOUNT_POINT
+    except OSError:
+        return True
+
+
 def scan(root, target):
-    skills = {p.name for p in root.iterdir() if (p / "SKILL.md").is_file()}
+    _, folders, files = next(os.walk(root), (None, [], []))
+    paths = [Path(name) for name in files]
+    skills = set()
+    for skill in folders:
+        if skill in SKIP_DIRS:
+            continue
+        for folder, dirs, files in os.walk(root / skill):
+            folder = Path(folder)
+            dirs[:] = [d for d in dirs if not skip_subdir(folder / d)]
+            relative = folder.relative_to(root)
+            if len(relative.parts) == 1 and "SKILL.md" in files:
+                skills.add(skill)
+            paths.extend(relative / name for name in files)
+
     names = "|".join(map(re.escape, sorted(skills | {target})))
     mention = re.compile(rf"(?<![A-Za-z0-9_-])(?:{names})(?![A-Za-z0-9_-])")
     result = {
@@ -49,15 +77,25 @@ def scan(root, target):
         "references_from_target": [],
         "broken_links": [],
         "unresolved_template_links": [],
+        "unscanned_files": [],
     }
 
-    for path in sorted(root.rglob("*")):
-        if path.suffix.lower() not in {".md", ".py"} or not path.is_file():
-            continue
-        relative = path.relative_to(root)
+    for relative in sorted(paths):
+        path = root / relative
         file = relative.as_posix()
-        owner = relative.parts[0]
-        lines = path.read_text(encoding="utf-8").splitlines()
+        owner = relative.parts[0] if len(relative.parts) > 1 else None
+        try:
+            data = path.read_bytes()
+            if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+                lines = data.decode("utf-16").splitlines()
+            elif b"\x00" in data:
+                continue
+            else:
+                lines = data.decode("utf-8-sig").splitlines()
+        except (OSError, UnicodeDecodeError):
+            result["unscanned_files"].append(file)
+            continue
+
         for number, line in enumerate(lines, 1):
             for skill in dict.fromkeys(mention.findall(line)):
                 if owner == target and skill != target:

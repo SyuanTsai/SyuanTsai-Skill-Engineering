@@ -9,7 +9,7 @@ description: 當使用者指定既有 Skill 的某個 SOP 步驟，想展開或�
 
 - 1-1. `READ` 讀取目標 Skill 的 `SKILL.md` 與指定步驟已引用的規則檔。
 - 1-2. `THINK` 根據步驟原文與使用者需求，找出要展開的判斷標準；若無法確定是哪一步或要把關什麼，先向使用者釐清。
-- 1-3. `THINK` 對照[展開前後範例](templates/derive-rule.example.md)，優先沿用主題與適用範圍相符的規則檔，沒有合適的檔案才在目標 Skill 的 `rules/` 下另建新檔。
+- 1-3. `THINK` 對照[展開前後範例](templates/derive-rule.example.md)，優先沿用主題與適用範圍相符的規則檔，沒有合適的檔案才在目標 Skill 的 `rules/` 下另選檔名。
 
 ## Phase 2 -- 展開規則
 
