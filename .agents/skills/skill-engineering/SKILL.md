@@ -29,13 +29,15 @@ description: 建立、優化或刪除 Skill 的總入口。當使用者描述想
 ## Phase 4 -- 執行方案
 
 - 4-1. `WRITE` 若是新 Skill，或名稱、使用時機有變，寫入 `SKILL.md` 的 `name` 與 `description`，並讓資料夾名稱與 `name` 一致。
-- 4-2. `DELEGATE` 若 SOP 有變，將確認過的 SOP 交給 [/skill-sop](../skill-sop/SKILL.md)，照原文寫入對應的 Skill；若需要增減內容，回到 3-5。
-- 4-3. `DELEGATE` 將要展開或修訂的步驟原文與確認過的內容，依類型交給 [/skill-rule-derive](../skill-rule-derive/SKILL.md)、[/skill-template-derive](../skill-template-derive/SKILL.md) 或 [/skill-script-derive](../skill-script-derive/SKILL.md)。若還需要改動確認過的步驟，回到 3-5。
-- 4-4. `WRITE` 更新方案中列出的其他引用。
-- 4-5. `WRITE` 刪除方案中列為不再需要的規則、範本、腳本或整個 Skill。
+- 4-2. `DELEGATE` 若是新 Skill，在本 Skill 的資料夾用 `uv run --script scripts/prepare_directories.py "<目標 Skill 資料夾的完整路徑>"` 建立全部目錄。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
+- 4-3. `DELEGATE` 若 SOP 有變，將確認過的 SOP 交給 [/skill-sop](../skill-sop/SKILL.md)，照原文寫入對應的 Skill；若需要增減內容，回到 3-5。
+- 4-4. `DELEGATE` 將要展開或修訂的步驟原文與確認過的內容，依類型交給 [/skill-rule-derive](../skill-rule-derive/SKILL.md)、[/skill-template-derive](../skill-template-derive/SKILL.md) 或 [/skill-script-derive](../skill-script-derive/SKILL.md)。若還需要改動確認過的步驟，回到 3-5。
+- 4-5. `WRITE` 更新方案中列出的其他引用。
+- 4-6. `WRITE` 刪除方案中列為不再需要的規則、範本、腳本或整個 Skill。
 
 ## Phase 5 -- 檢查整體結果
 
 - 5-1. `DELEGATE` 在本 Skill 的資料夾用 `uv run --script scripts/find_references.py "<skills 資料夾的完整路徑>" "<目標 Skill 名稱>"` 找出失效的連結與剩下的引用；若有改名，新舊名稱各執行一次。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
-- 5-2. `READ` 重讀所有修改過的檔案，並讀取引用掃描結果中 `unscanned_files` 列出的檔案。
-- 5-3. `THINK` 依使用者的需求或遇到的情況重走流程，確認能得到預期結果、符合方案、引用都有效，且沒有留下不再使用的檔案；若執行有誤，回到 Phase 4 對應的步驟；若方案有誤，回到 3-1。
+- 5-2. `DELEGATE` 若目標 Skill 沒有被刪除，在本 Skill 的資料夾用 `uv run --script scripts/prepare_directories.py "<目標 Skill 資料夾的完整路徑>"` 補齊目錄，並找出不在目錄表上的項目。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
+- 5-3. `READ` 重讀所有修改過的檔案，並讀取引用掃描結果中 `unscanned_files` 列出的檔案。
+- 5-4. `THINK` 依使用者的需求或遇到的情況重走流程，確認能得到預期結果、符合方案、引用都有效，檔案位置符合[目錄規則](rules/directory-layout.md)，且沒有留下不再使用的檔案；若執行有誤，回到 Phase 4 對應的步驟；若方案有誤，回到 3-1。
