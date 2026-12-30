@@ -18,7 +18,7 @@ Good Example：
 ```markdown
 - 1-1. `READ` 讀取 `orders.csv`。
 - 1-2. `THINK` 判斷哪些訂單要列入報表。
-- 1-3. `DELEGATE` 將選出的訂單交給 `scripts/build_report.py`，產生報表。
+- 1-3. `DELEGATE` 使用試算表工具，將選出的訂單製成報表。
 - 1-4. `WRITE` 撰寫報表摘要，列出重點。
 ```
 
