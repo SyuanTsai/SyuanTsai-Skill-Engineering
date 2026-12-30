@@ -4,7 +4,7 @@
 
 Level：Must
 
-Authority 只做紀錄，不得擋住開發。每項只加一行 `Authority：{代碼}`，有外部依據時寫成 `Authority：{代碼}｜{依據}`。不留歷史。
+Authority 只做紀錄，不得擋住開發。每項只加一行 `Authority：{代碼}`，有外部依據時寫成 `Authority：{代碼}｜{依據}`。不留歷史。流程步驟、範本和腳本不加 `Authority`，維持原本的格式。
 
 | 權重 | 代碼 | 情況 |
 |---|---|---|
