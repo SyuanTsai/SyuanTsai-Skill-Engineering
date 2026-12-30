@@ -1,6 +1,6 @@
 ---
 name: decision-authority-form
-description: 規範 Authority 標記的格式，用一行標明每個項目是人決定、AI 依外部來源寫的，還是 AI 自己加的。撰寫、修改、同意或否決規則與需求，或處理互相衝突的規則時，使用此 Skill。
+description: 記錄每個規則或需求項目由誰決定（Authority）。AI 新增或修改規則、需求項目時，或使用者同意、否決、改寫這些項目時，以及項目互相衝突時，使用此 Skill。
 ---
 
 # SOP
