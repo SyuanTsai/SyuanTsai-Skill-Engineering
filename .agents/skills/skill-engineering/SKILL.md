@@ -19,7 +19,7 @@ description: 建立、優化或刪除 Skill 的總入口。當使用者描述想
 
 ## Phase 3 -- 提出方案
 
-- 3-1. `THINK` 若目標 Skill 已存在，依[改動範圍規則](rules/change-scope.md)，決定要改動的範圍。
+- 3-1. `THINK` 若目標 Skill 已存在，依[改動範圍規則](rules/change-scope.md)，決定要改動的範圍。若要新增用來做 Skill 的 Skill，或為它改名，依[命名規則](rules/skill-name.md)決定名稱。
 - 3-2. `DELEGATE` 若需要新增或調整流程，將需求、根因與改動範圍交給 [/skill-sop](../skill-sop/SKILL.md)，只在對話中擬出並檢查 SOP 草稿，不寫入檔案；若流程不變，沿用現有 SOP。
 - 3-3. `THINK` 依[展開規則](rules/step-derive.md)，逐步判斷 SOP 的哪些步驟要展開或修訂。若展開會改變步驟，一併更新 SOP 草稿。
 - 3-4. `THINK` 若目標 Skill 已存在，對照方案與既有檔案，找出不再需要的內容，以及要跟著更新的引用。
