@@ -29,12 +29,12 @@
 ### Before
 
 ```markdown
-## Rule ERev-1：餐費每人不得超過 300 元
+## Rule ERev-EX-1：餐費每人不得超過 300 元
 ```
 
 ### After
 
 ```markdown
-## Rule ERev-1：餐費每人不得超過 300 元
-## Rule ERev-2：未附收據的項目一律退回
+## Rule ERev-EX-1：餐費每人不得超過 300 元
+## Rule ERev-EX-2：未附收據的項目一律退回
 ```
