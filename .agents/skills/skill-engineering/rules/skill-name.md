@@ -1,12 +1,12 @@
 # 命名規則
 
-## Rule SEng-8：用來做 Skill 的 Skill 先寫對象，再寫動作
+## Rule SEng-8：用來做 Skill 的 Skill 預設先寫對象，再寫動作
 
-Level：Must
+Level：Should
 
-Authority：AI+One
+Authority：AI
 
-用來做 Skill 的 Skill，名稱寫成 `skill-<對象>-<動作>`，`skill-sop` 除外。
+用來做 Skill 的 Skill，名稱預設寫成 `skill-<對象>-<動作>`，`skill-sop` 除外。
 
 - `form`：管格式怎麼寫
 - `derive`：管從 SOP 的某一步拆出來
