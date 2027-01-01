@@ -19,7 +19,7 @@ Good Example：
 退回報銷單的規則依序寫齊五個部分。
 
 ````markdown
-## Rule ERev-1：退回時必須寫出原因
+## Rule ERev-RR-1：退回時必須寫出原因
 
 Level：Must
 
@@ -47,7 +47,7 @@ Bad Example：
 退回報銷單的規則少了 Bad Example 區塊。
 
 ````markdown
-## Rule ERev-1：退回時必須寫出原因
+## Rule ERev-RR-1：退回時必須寫出原因
 
 Level：Must
 
