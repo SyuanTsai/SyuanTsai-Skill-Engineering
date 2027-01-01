@@ -1,6 +1,6 @@
 # 命名規則
 
-## Rule SEng-7：用來做 Skill 的 Skill 預設先寫對象，再寫動作
+## Rule SEng-SN-1：用來做 Skill 的 Skill 預設先寫對象，再寫動作
 
 Level：Should
 
