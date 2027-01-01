@@ -1,6 +1,6 @@
 # 目錄規則
 
-## Rule SEng-8：檔案只放在目錄表列出的位置
+## Rule SEng-DL-1：檔案只放在目錄表列出的位置
 
 Level：Must
 
