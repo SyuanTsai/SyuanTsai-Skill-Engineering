@@ -15,7 +15,7 @@ REFERENCE = re.compile(r"(?<![A-Za-z0-9_-])(?:[0-9]+-[0-9]+|Phase +[0-9]+)(?![A-
 ACTION = re.compile(rf"(?:回到|跳到)\s*({REFERENCE.pattern})|到此結束|直接結束|結束流程|流程結束|結束")
 URL = r"\((?:[^()]|\([^()]*\))*\)"
 ESCAPES = str.maketrans({c: f"#{ord(c)};" for c in '"<>#&'})
-NOTICE = "由 `skill-flowchart-form` 依 `SKILL.md` 產生，請勿手動修改。每格只顯示步驟的第一句，虛線是有條件的跳轉或結束，完整內容以 `SKILL.md` 為準。"
+NOTICE = "由 `skill-flowchart-generate` 依 `SKILL.md` 產生，請勿手動修改。每格只顯示步驟的第一句，虛線是有條件的跳轉或結束，完整內容以 `SKILL.md` 為準。"
 
 
 def parse(lines):

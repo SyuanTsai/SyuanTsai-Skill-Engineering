@@ -1,6 +1,6 @@
 # skill-template-derive 流程圖
 
-由 `skill-flowchart-form` 依 `SKILL.md` 產生，請勿手動修改。每格只顯示步驟的第一句，虛線是有條件的跳轉或結束，完整內容以 `SKILL.md` 為準。
+由 `skill-flowchart-generate` 依 `SKILL.md` 產生，請勿手動修改。每格只顯示步驟的第一句，虛線是有條件的跳轉或結束，完整內容以 `SKILL.md` 為準。
 
 ```mermaid
 flowchart TD

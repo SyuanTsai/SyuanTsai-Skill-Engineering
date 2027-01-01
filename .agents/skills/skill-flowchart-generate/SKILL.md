@@ -1,5 +1,5 @@
 ---
-name: skill-flowchart-form
+name: skill-flowchart-generate
 description: 依 Skill 的 SOP 產生給人看的流程圖，放在該 Skill 的 references/。Skill 的 SOP 新增或修改完成後，或使用者想看某個 Skill 的流程圖時，使用此 Skill。
 ---
 
