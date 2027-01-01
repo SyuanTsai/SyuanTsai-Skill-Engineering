@@ -1,6 +1,6 @@
 # 展開規則
 
-## Rule SEng-5：依步驟內容分別展開
+## Rule SEng-SD-1：依步驟內容分別展開
 
 Level：Must
 
@@ -26,7 +26,7 @@ Bad Example：
 - 規則：`review.md` 依序列出通過與退回的項目。
 ```
 
-## Rule SEng-6：只展開有需要的步驟
+## Rule SEng-SD-2：只展開有需要的步驟
 
 Level：Must
 

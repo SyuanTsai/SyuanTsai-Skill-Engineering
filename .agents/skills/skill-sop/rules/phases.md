@@ -1,6 +1,6 @@
 # 階段規則
 
-## Rule SSop-1：SOP 只由 Phase 組成，Phase 底下只放步驟
+## Rule SSop-PH-1：SOP 只由 Phase 組成，Phase 底下只放步驟
 
 Level：Must
 
@@ -30,7 +30,7 @@ Phase 底下夾帶補充說明，步驟編號也沒有標出 Phase。
 2. `THINK` 判斷每個項目通過或退回。
 ```
 
-## Rule SSop-2：流程只保留完成目標必要的步驟
+## Rule SSop-PH-2：流程只保留完成目標必要的步驟
 
 Level：Must
 
