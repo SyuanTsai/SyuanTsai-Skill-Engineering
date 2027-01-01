@@ -6,7 +6,7 @@ Level：Must
 
 每條規則都必須包含下列五個部分，並依序撰寫，不可缺少或調換：
 
-1. 規則名稱，寫成 `## Rule {縮寫}-{編號}：{規則名稱}`
+1. 規則名稱，寫成 `## Rule {Skill 縮寫}-{檔案代號}-{數字}：{規則名稱}`
 2. `Level`
 3. 規則說明
 4. `Good Example：`
@@ -19,7 +19,7 @@ Good Example：
 退回報銷單的規則依序寫齊五個部分。
 
 ````markdown
-## Rule ERev-1：退回時必須寫出原因
+## Rule ERev-RR-1：退回時必須寫出原因
 
 Level：Must
 
@@ -47,7 +47,7 @@ Bad Example：
 退回報銷單的規則少了 Bad Example 區塊。
 
 ````markdown
-## Rule ERev-1：退回時必須寫出原因
+## Rule ERev-RR-1：退回時必須寫出原因
 
 Level：Must
 
@@ -120,29 +120,37 @@ Bad Example：
 Level：Must（一定要遵守）
 ```
 
-## Rule SRul-F-4：規則編號由縮寫與編號組成
+## Rule SRul-F-4：規則編號由 Skill 縮寫、檔案代號與數字組成
 
 Level：Must
 
-編號寫成「縮寫-數字」，縮寫取自 Skill 名稱：
+編號寫成「Skill 縮寫-檔案代號-數字」。
+
+Skill 縮寫取自 Skill 名稱，不同 Skill 不可重複：
 
 - **兩個單字**：第一個取 1 個字母，第二個取 3 個字母。`expense-review` 是 `ERev`。
 - **三個單字以上**：第一個取 1 個字母，中間各取 3 個字母，最後一個取 1 個字母並在前面加 `-`。`skill-rule-derive` 是 `SRul-D`。
 
-不同 Skill 的縮寫不可重複。編號在整個 Skill 內從 1 開始並保持連續，不同規則檔也不可重複；增刪規則後重新編號，並更新引用到的編號。
+檔案代號取自規則檔名稱，一律大寫，只有一個規則檔時也要寫：
+
+- **一個單字**：取前 2 個字母。`phases.md` 是 `PH`。
+- **兩個單字以上**：每個單字取 1 個字母。`authority-state.md` 是 `AS`。
+- **同一個 Skill 內代號重複**：新檔案的最後一個單字多取 1 個字母，直到不重複。已有 `AS` 時，`authority-scope.md` 是 `ASC`。
+
+數字在每個規則檔內從 1 開始並保持連續。增刪或搬移規則、更改規則檔名稱後，更新受影響的編號與引用。
 
 Good Example：
 
-`skill-rule-derive` 的第 1 條規則，從編號就看得出屬於哪個 Skill。
+`expense-review` 的 `rules/meal-limit.md` 第 1 條規則，從編號就看得出在哪個檔案。
 
 ```markdown
-## Rule SRul-D-1：只展開指定的步驟
+## Rule ERev-ML-1：餐費每人上限 300 元
 ```
 
 Bad Example：
 
-同一條規則，編號沒有縮寫，看不出屬於哪個 Skill。
+同一條規則，編號沒有檔案代號，看不出在哪個檔案。
 
 ```markdown
-## Rule 1：只展開指定的步驟
+## Rule ERev-1：餐費每人上限 300 元
 ```
