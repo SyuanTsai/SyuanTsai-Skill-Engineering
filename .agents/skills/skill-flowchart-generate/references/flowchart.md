@@ -7,7 +7,7 @@ flowchart TD
     start("開始")
     subgraph p1["Phase 1：產生流程圖"]
         s1-1["1-1 DELEGATE<br/>用 draw_flowchart.py 產生目標 Skill 的 references/flowchart.md"]:::DELEGATE
-        s1-2["1-2 THINK<br/>若腳本回報錯誤，向使用者說明要調整 SOP 的哪一步，不手動修改流程圖"]:::THINK
+        s1-2["1-2 THINK<br/>若腳本回報錯誤，向使用者說明原因與要調整的地方，不手動修改流程圖"]:::THINK
     end
     finish("結束")
     start --> s1-1
