@@ -11,11 +11,32 @@ from pathlib import Path
 
 PHASE = re.compile(r"## Phase ([0-9]+) -- (\S.*)")
 STEP = re.compile(r"- ([0-9]+-[0-9]+)\. `(READ|THINK|WRITE|DELEGATE)` (\S.*)")
-REFERENCE = re.compile(r"(?<![A-Za-z0-9_-])(?:[0-9]+-[0-9]+|Phase +[0-9]+)(?![A-Za-z0-9_-])")
-ACTION = re.compile(rf"(?:回到|跳到)\s*({REFERENCE.pattern})|到此結束|直接結束|結束流程|流程結束|結束")
 URL = r"\((?:[^()]|\([^()]*\))*\)"
+MASK = re.compile(r"(`+).*?\1|「[^」]*」|(?<=\])" + URL)
+TARGET = r"[0-9]+-[0-9]+|Phase +[0-9]+"
+WHEN = r"若\s*[^，\s][^，]*"
+BRANCH = re.compile(
+    rf"(?:(?P<when>{WHEN})，|(?P<otherwise>否則)，?)?"
+    rf"(?:(?:回到|跳到) +(?P<target>{TARGET})(?: +對應的步驟)?|到此結束)"
+    rf"|(?P<after>{WHEN}，(?P<action>\s*[^，\s].*))後結束"
+)
+FLOW = re.compile(
+    r"回到|跳到|跳至|[回到過至做行入][上前下]一步|從頭|重新開始|重來|否則(?:若|如果)"
+    r"|(?:結束|停止|終止|中止)(?=\s*(?:$|，|並|流程|執行|處理|作業|整個|本|此|這|目前))"
+)
+REFERENCE = re.compile(
+    rf"(?<![A-Za-z0-9_-])(?:{TARGET})(?![A-Za-z0-9_-])"
+    r"(?!\s*(?:的|[頁個次天人項名條行章節筆週月年元%]|小時|分鐘))"
+)
+GUIDE = """建議寫法（T 如 1-2 或 Phase 4，可接「 對應的步驟」）：
+1. 若{條件}，回到 T／若{條件}，跳到 T
+2. 若{條件}，到此結束／若{條件}，{動作}後結束
+3. 否則回到 T／否則跳到 T／否則到此結束（緊接「若」子句，否則後可加「，」）
+4. 回到 T／跳到 T／到此結束（步驟最後一個子句，同句前面不得有條件分支）
+一般文字可用「」或反引號包起來。"""
 ESCAPES = str.maketrans({c: f"#{ord(c)};" for c in '"<>#&'})
-NOTICE = "由 `skill-flowchart-generate` 依 `SKILL.md` 產生，請勿手動修改。每格只顯示步驟的第一句，虛線是有條件的跳轉或結束，完整內容以 `SKILL.md` 為準。"
+MARKER = "由 `skill-flowchart-generate` 依 `SKILL.md` 產生"
+NOTICE = MARKER + "，請勿手動修改。每格只顯示步驟的第一句，虛線是有條件的跳轉或結束，完整內容以 `SKILL.md` 為準。"
 
 
 def parse(lines):
@@ -58,77 +79,62 @@ def label(text):
     return text.replace("`", "").translate(ESCAPES)
 
 
-def clauses(body):
-    # 等長遮蔽，讓標籤與錯誤訊息可依位置取回原文。
-    masked = re.sub(r"(`+).*?\1|(?<=\])" + URL, lambda m: "·" * len(m[0]), body)
-    start, separator = 0, ""
-    for boundary in re.finditer(r"[。；，]?\s*否則|[。；]|$", masked):
-        yield separator, body[start:boundary.start()], masked[start:boundary.start()]
-        separator = boundary[0].removesuffix("否則")
-        start = boundary.start() + len(separator)
-
-
-def check_actions(clause, ids):
-    actions = list(ACTION.finditer(clause))
-    problems = []
-    if len(actions) > 1:
-        problems.append("同一子句有多個跳轉或結束")
-    targets = set()
-    destination = "finish"
-    for action in actions:
-        before = clause[:action.start()]
-        if action[1]:
-            targets.add(action.start(1))
-            target = " ".join(action[1].split())
-            destination = ids.get(target)
-            if not destination:
-                problems.append(f"跳轉目標 {target} 不存在")
-            if before.endswith(("不", "不要", "不可", "不得", "勿")):
-                problems.append("跳轉詞前有否定詞")
-        elif action.end() != len(clause) or (
-            action[0] == "結束" and before.strip() and not before.endswith(("，", "後", "就", "則"))
-        ):
-            problems.append("無法辨識結束寫法")
-    for ref in REFERENCE.finditer(clause):
-        if ref.start() in targets or clause[:ref.start()].rstrip().endswith(("不進入", "不執行")):
-            continue
-        if not clause[ref.end():].lstrip().startswith("的"):
-            problems.append(f"{ref[0]} 未畫成線")
-    return actions[0] if actions else None, destination, problems
+def flow_errors(text, ids):
+    if word := FLOW.search(text):
+        yield f"流程用語「{word[0]}」不符合跳轉或結束寫法"
+    for ref in REFERENCE.finditer(text):
+        prefix = text[:ref.start()].rstrip()
+        if " ".join(ref[0].split()) in ids and not prefix.endswith(("第", "不進入", "不執行")):
+            yield f"參照 {ref[0]} 未依規定寫成跳轉"
 
 
 def branches(body, ids, errors, location):
-    summary, edges, conditions = "", [], []
-    first = advance = True
-    for separator, raw, clause in clauses(body):
-        if separator.startswith("。"):
-            first = False
-            conditions.clear()
-        clause = clause.rstrip()
-        condition = re.search("若|如果|否則", clause)
-        action, destination, problems = check_actions(clause, ids)
-        if action and not problems:
-            if condition and condition.end() <= action.start():
-                end = action.start()
-                if action[0] == "結束" and clause[:end].endswith("後"):
-                    end -= 1
-                title = condition[0] + raw[condition.end():end].rstrip(" ，則就")
-                edges.append(f'-.->|"{label(title)}"| {destination}')
-                if condition[0] == "否則" and conditions and all(conditions):
+    # 遮蔽後仍可用相同位置取回原文，包含引號內的句號與分號。
+    masked = MASK.sub(lambda m: "·" * len(m[0]), body)
+    parts = [m for m in re.finditer(r"[^；。]+", masked) if m[0].strip()]
+    summary, edges, conditions = [], [], []
+    advance, conditional = True, False
+    previous, first_end = 0, len(masked.partition("。")[0])
+    for part in parts:
+        if "。" in masked[previous:part.start()]:
+            conditional = False
+        previous = part.end()
+        raw = body[part.start():part.end()].strip()
+        clause = part[0].strip()
+        match = BRANCH.fullmatch(clause)
+        title = (match["when"] or match["after"] or match["otherwise"] or "") if match else clause
+        problems = list(flow_errors(title, ids))
+        if match:
+            if match["action"] and match["action"].lstrip().startswith(("不", "勿", "別", "禁止", "避免")):
+                problems.append("結束前的動作不可用否定詞開頭")
+            destination = "finish"
+            if match["target"]:
+                target = " ".join(match["target"].split())
+                if not (destination := ids.get(target)):
+                    problems.append(f"跳轉目標 {target} 不存在")
+            if match["otherwise"]:
+                if not conditions:
+                    problems.append("否則必須緊接在以「若」開頭的子句後")
+                elif all(conditions):
                     advance = False
-            elif not conditions and clause.strip() == action[0]:
+            if title:
+                edges.append(f'-.->|"{label(raw[:len(title)])}"| {destination}')
+            else:
+                if part != parts[-1] or conditional:
+                    problems.append("無條件跳轉或結束必須在步驟最後，且同句前面不能有「若」開頭或含「否則」的子句")
                 edges.append(f"--> {destination}")
                 advance = False
-            else:
-                problems.append("跳轉或結束缺少明確條件，或不是獨立的無條件指令")
+        elif part.start() < first_end:
+            summary.append(raw)
         if problems:
-            errors.append(f"{location}「{raw.strip()}」：{'、'.join(problems)}。建議寫法：「若…，回到 1-2」或「若…，到此結束」")
-        if condition:
-            conditions.append(bool(action))
-        if first and not action and raw.strip():
-            summary += (separator if summary else "") + raw
-    # 整句都畫成線時，格子仍顯示原句，避免空白。
-    return label(summary.strip() or body.partition("。")[0]), edges, advance
+            errors.append(f"{location}「{raw}」：{'、'.join(problems)}")
+        # 連續的「若」可跨句，只有無條件指令的限制在句號處重設。
+        if clause.startswith("若"):
+            conditions.append(bool(match))
+        else:
+            conditions.clear()
+        conditional |= clause.startswith("若") or "否則" in clause
+    return label("；".join(summary) or body[:first_end]), edges, advance
 
 
 def draw(phases, steps, errors):
@@ -138,7 +144,7 @@ def draw(phases, steps, errors):
     for number, key, verb, body in steps:
         mapped[key] = verb, *branches(body, ids, errors, f"第 {number} 行，步驟 {key}")
     if errors:
-        sys.exit("\n".join(errors + ["未更新流程圖。"]))
+        sys.exit("\n".join(errors + [GUIDE, "未更新流程圖。"]))
 
     nodes = ["flowchart TD", '    start("開始")']
     edges = ["    start --> s1-1"]
@@ -170,8 +176,10 @@ if __name__ == "__main__":
     source = skill / "SKILL.md"
     if not source.is_file():
         sys.exit(f"找不到 SKILL.md：{skill}\n未更新流程圖。")
-    chart = draw(*parse(source.read_text(encoding="utf-8-sig").splitlines()))
     output = skill / "references" / "flowchart.md"
+    if output.is_file() and MARKER.encode() not in output.read_bytes():
+        sys.exit(f"{output} 是人工檔案，請先改名或移走。\n未更新流程圖。")
+    chart = draw(*parse(source.read_text(encoding="utf-8-sig").splitlines()))
     output.parent.mkdir(exist_ok=True)
     content = f"# {skill.name} 流程圖\n\n{NOTICE}\n\n```mermaid\n{chart}\n```\n"
     output.write_text(content, encoding="utf-8", newline="\n")
