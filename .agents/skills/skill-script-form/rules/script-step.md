@@ -1,6 +1,6 @@
 # 腳本步驟格式
 
-## Rule SScr-F-4：步驟用 `uv run --script` 執行腳本
+## Rule SScr-F-SS-1：步驟用 `uv run --script` 執行腳本
 
 Level：Must
 
@@ -22,7 +22,7 @@ Bad Example：
 - 1-3. `DELEGATE` 在本 Skill 的資料夾用 `python3 scripts/sum_expenses.py "<報銷單 CSV 的完整路徑>"` 加總各類別的報銷金額。若找不到 `uv`，停下並說明缺少 `uv`，取得使用者同意後才安裝。
 ```
 
-## Rule SScr-F-5：步驟寫明找不到 `uv` 時的處理方式
+## Rule SScr-F-SS-2：步驟寫明找不到 `uv` 時的處理方式
 
 Level：Must
 
