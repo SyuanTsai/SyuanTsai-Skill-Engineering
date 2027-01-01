@@ -1,4 +1,4 @@
-## Rule ERev-1：餐費每人上限 300 元
+## Rule ERev-ML-1：餐費每人上限 300 元
 
 Level：Must
 

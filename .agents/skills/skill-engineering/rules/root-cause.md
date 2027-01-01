@@ -1,6 +1,6 @@
 # 根因規則
 
-## Rule SEng-1：先重演使用者遇到的情況，再判斷根因
+## Rule SEng-RC-1：先重演使用者遇到的情況，再判斷根因
 
 Level：Must
 
@@ -12,7 +12,7 @@ Good Example：
 
 ```markdown
 重演：1-1 從原報銷單讀到每人 350 元，1-2 依 `rules/expense.md` 的 500 元上限判為通過，從這一步開始偏離預期。
-根因：`expense-review` 的 ERev-1 把每人上限誤寫成 500 元，讓超過 300 元的餐費通過。
+根因：`expense-review` 的 ERev-EX-1 把每人上限誤寫成 500 元，讓超過 300 元的餐費通過。
 ```
 
 Bad Example：
@@ -21,10 +21,10 @@ Bad Example：
 
 ```markdown
 重演：未重演，只知道每人 350 元的餐費通過了。
-根因：`expense-review` 的 ERev-1 把每人上限誤寫成 500 元，讓超過 300 元的餐費通過。
+根因：`expense-review` 的 ERev-EX-1 把每人上限誤寫成 500 元，讓超過 300 元的餐費通過。
 ```
 
-## Rule SEng-2：指出哪個 Skill 的哪個部位造成落差，並說明原因
+## Rule SEng-RC-2：指出哪個 Skill 的哪個部位造成落差，並說明原因
 
 Level：Must
 
@@ -35,7 +35,7 @@ Good Example：
 指出餐費上限規則，並說明錯誤的上限如何影響判斷。
 
 ```markdown
-根因：`expense-review` 的 `rules/expense.md` 中，ERev-1 把每人上限從 300 元誤寫成 500 元，讓每人 350 元的餐費通過。
+根因：`expense-review` 的 `rules/expense.md` 中，ERev-EX-1 把每人上限從 300 元誤寫成 500 元，讓每人 350 元的餐費通過。
 ```
 
 Bad Example：
@@ -43,5 +43,5 @@ Bad Example：
 只指出餐費上限規則，沒說明它如何影響判斷。
 
 ```markdown
-根因：`expense-review` 的 `rules/expense.md` 中，ERev-1 有誤。
+根因：`expense-review` 的 `rules/expense.md` 中，ERev-EX-1 有誤。
 ```
