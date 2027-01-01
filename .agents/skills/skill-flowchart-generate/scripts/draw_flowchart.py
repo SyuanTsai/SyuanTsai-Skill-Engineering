@@ -12,7 +12,7 @@ from pathlib import Path
 PHASE = re.compile(r"## Phase ([0-9]+) -- (\S.*)")
 STEP = re.compile(r"- ([0-9]+-[0-9]+)\. `(READ|THINK|WRITE|DELEGATE)` (\S.*)")
 URL = r"\((?:[^()]|\([^()]*\))*\)"
-MASK = re.compile(r"(`+).*?\1|「[^」]*」|(?<=\])" + URL)
+MASK = re.compile(r"(`+)(.*?)\1|「[^」]*」|(?<=\])" + URL)
 TARGET = r"[0-9]+-[0-9]+|Phase +[0-9]+"
 WHEN = r"若\s*[^，\s][^，]*"
 BRANCH = re.compile(
@@ -22,7 +22,8 @@ BRANCH = re.compile(
 )
 FLOW = re.compile(
     r"回到|跳到|跳至|[回到過至做行入][上前下]一步|從頭|重新開始|重來|否則(?:若|如果)"
-    r"|(?:結束|停止|終止|中止)(?=\s*(?:$|，|並|流程|執行|處理|作業|整個|本|此|這|目前))"
+    r"|(?:結束|停止|終止|中止)(?!日期|時間|時刻|時|點|碼|狀態|條件|標記|符號|前|後(?!續))"
+    r"|跳過|略過|不再?繼續|(?:後續|其餘|剩餘|剩下的?|接下來的?)(?:步驟|流程)"
 )
 REFERENCE = re.compile(
     rf"(?<![A-Za-z0-9_-])(?:{TARGET})(?![A-Za-z0-9_-])"
@@ -90,7 +91,7 @@ def flow_errors(text, ids):
 
 def branches(body, ids, errors, location):
     # 遮蔽後仍可用相同位置取回原文，包含引號內的句號與分號。
-    masked = MASK.sub(lambda m: "·" * len(m[0]), body)
+    masked = MASK.sub(lambda m: m[0] if m[2] and re.fullmatch(TARGET, m[2]) else "·" * len(m[0]), body)
     parts = [m for m in re.finditer(r"[^；。]+", masked) if m[0].strip()]
     summary, edges, conditions = [], [], []
     advance, conditional = True, False
