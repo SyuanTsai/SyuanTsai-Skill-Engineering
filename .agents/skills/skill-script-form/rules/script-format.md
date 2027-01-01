@@ -1,6 +1,6 @@
 # 腳本檔格式
 
-## Rule SScr-F-1：套件與 Python 版本宣告在腳本開頭
+## Rule SScr-F-SF-1：套件與 Python 版本宣告在腳本開頭
 
 Level：Must
 
@@ -27,7 +27,7 @@ Bad Example：
 import openpyxl
 ```
 
-## Rule SScr-F-2：輸入與輸出都要明確
+## Rule SScr-F-SF-2：輸入與輸出都要明確
 
 Level：Must
 
@@ -53,7 +53,7 @@ import sys
 source = "expenses.csv"
 ```
 
-## Rule SScr-F-3：腳本不依賴特定作業系統的 shell
+## Rule SScr-F-SF-3：腳本不依賴特定作業系統的 shell
 
 Level：Must
 

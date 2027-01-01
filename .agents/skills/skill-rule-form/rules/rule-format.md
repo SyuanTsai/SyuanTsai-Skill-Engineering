@@ -1,6 +1,6 @@
 # 規則檔格式
 
-## Rule SRul-F-1：每條規則依固定順序撰寫
+## Rule SRul-F-RF-1：每條規則依固定順序撰寫
 
 Level：Must
 
@@ -62,7 +62,7 @@ Good Example：
 ```
 ````
 
-## Rule SRul-F-2：範例本體放進程式碼區塊
+## Rule SRul-F-RF-2：範例本體放進程式碼區塊
 
 Level：Must
 
@@ -94,7 +94,7 @@ Good Example：
 餐費：退回，因為每人申請 350 元，超過 300 元的上限。
 ````
 
-## Rule SRul-F-3：Level 只填值，不重複解釋意思
+## Rule SRul-F-RF-3：Level 只填值，不重複解釋意思
 
 Level：Must
 
@@ -105,7 +105,7 @@ Good Example：
 節錄退回報銷單的規則，Level 只填 Must。
 
 ```markdown
-## Rule ERev-1：退回時必須寫出原因
+## Rule ERev-RR-1：退回時必須寫出原因
 
 Level：Must
 ```
@@ -115,12 +115,12 @@ Bad Example：
 節錄退回報銷單的規則，Level 又解釋了 Must 的意思。
 
 ```markdown
-## Rule ERev-1：退回時必須寫出原因
+## Rule ERev-RR-1：退回時必須寫出原因
 
 Level：Must（一定要遵守）
 ```
 
-## Rule SRul-F-4：規則編號由 Skill 縮寫、檔案代號與數字組成
+## Rule SRul-F-RF-4：規則編號由 Skill 縮寫、檔案代號與數字組成
 
 Level：Must
 

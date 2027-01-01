@@ -1,6 +1,6 @@
 # Authority 變更
 
-## Rule DAut-F-3：用同一個情況分辨改文字和改規格
+## Rule DAut-F-AC-1：用同一個情況分辨改文字和改規格
 
 Level：Must
 
@@ -22,7 +22,7 @@ Bad Example：
 「超過 300 元退回」改成「滿 300 元退回」。只換了幾個字，屬於改文字。
 ```
 
-## Rule DAut-F-4：依這次發生的事更新 Authority
+## Rule DAut-F-AC-2：依這次發生的事更新 Authority
 
 Level：Must
 

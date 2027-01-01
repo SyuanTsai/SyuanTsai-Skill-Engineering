@@ -1,6 +1,6 @@
 # 範本檔格式
 
-## Rule STem-F-1：範本檔的全部內容就是要產出的檔案
+## Rule STem-F-TF-1：範本檔的全部內容就是要產出的檔案
 
 Level：Must
 
@@ -30,7 +30,7 @@ Bad Example：
 - 退回：{退回的項目}
 ```
 
-## Rule STem-F-2：變動的內容用填位符號標出
+## Rule STem-F-TF-2：變動的內容用填位符號標出
 
 Level：Must
 
@@ -54,7 +54,7 @@ Bad Example：
 - 退回：{退回的項目}
 ```
 
-## Rule STem-F-3：用來產出檔案的範本必須附填好的範例
+## Rule STem-F-TF-3：用來產出檔案的範本必須附填好的範例
 
 Level：Must
 
