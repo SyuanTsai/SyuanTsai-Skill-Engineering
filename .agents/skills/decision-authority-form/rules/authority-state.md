@@ -1,6 +1,6 @@
 # Authority 狀態與權重
 
-## Rule DAut-F-1：每個項目只記目前的 Authority
+## Rule DAut-F-AS-1：每個項目只記目前的 Authority
 
 Level：Must
 
@@ -34,7 +34,7 @@ Authority：AI
 Authority：Jira｜PROJ-123
 ```
 
-## Rule DAut-F-2：衝突時採用權重較高的項目
+## Rule DAut-F-AS-2：衝突時採用權重較高的項目
 
 Level：Must
 
