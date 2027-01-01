@@ -1,6 +1,6 @@
 # README 內容規則
 
-## Rule RFor-1：二級標題的名稱與順序照範本
+## Rule RFor-RC-1：二級標題的名稱與順序照範本
 
 Level：Must
 
@@ -28,7 +28,7 @@ Bad Example：
 執行 `python review.py expenses.csv` 審核報銷單。
 ```
 
-## Rule RFor-2：範本沒有的主題放在最相關的章節
+## Rule RFor-RC-2：範本沒有的主題放在最相關的章節
 
 Level：Must
 
@@ -56,7 +56,7 @@ Bad Example：
 ## 報銷單格式
 ```
 
-## Rule RFor-3：只寫有依據的內容
+## Rule RFor-RC-3：只寫有依據的內容
 
 Level：Must
 
@@ -84,7 +84,7 @@ Bad Example：
 [報銷審核手冊](docs/review.md)
 ```
 
-## Rule RFor-4：改寫 README 時保留仍然正確的內容
+## Rule RFor-RC-4：改寫 README 時保留仍然正確的內容
 
 Level：Must
 

@@ -1,6 +1,6 @@
 # 授權規則
 
-## Rule RFor-6：「授權」寫出實際的授權方式
+## Rule RFor-LI-1：「授權」寫出實際的授權方式
 
 Level：Must
 
@@ -28,7 +28,7 @@ Bad Example：
 無
 ```
 
-## Rule RFor-7：授權方式只依查證結果
+## Rule RFor-LI-2：授權方式只依查證結果
 
 Level：Must
 

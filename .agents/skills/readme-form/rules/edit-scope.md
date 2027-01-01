@@ -1,6 +1,6 @@
 # 修改範圍規則
 
-## Rule RFor-5：小修改只動指定的內容
+## Rule RFor-ES-1：小修改只動指定的內容
 
 Level：Must
 
