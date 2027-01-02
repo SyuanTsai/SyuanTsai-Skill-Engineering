@@ -5,10 +5,15 @@
 ```mermaid
 flowchart TD
     start(["開始"])
-    {原編號與動作原文、條件原文加「？」；一般框 s1、雙框 c1、判斷 d1、原階段標題 subgraph p1 各自依序編號}
+    subgraph p1["{照抄原階段標題}"]
+        s1["{照抄原編號與動作原文}"]:::step
+        d1{"{照抄原編號與條件原文}？"}:::decision
+        c1[["{照抄原編號與交辦動作原文}"]]:::tool
+    end
+    {依原文增減以上格子與分組}
     finish(["結束"])
 
-    {依起點順序逐行連線，判斷先標「是」再標「否」，具名分支照抄情況名稱}
+    {依起點順序逐行連線，判斷先標「是」再標「否」}
 
     classDef step fill:#DBEAFE,stroke:#2563EB,color:#172554
     classDef decision fill:#FEF3C7,stroke:#B45309,color:#451A03

@@ -20,6 +20,9 @@ STYLES = {"classDef step fill:#DBEAFE,stroke:#2563EB,color:#172554",
           "classDef decision fill:#FEF3C7,stroke:#B45309,color:#451A03",
           "classDef tool fill:#F3E8FF,stroke:#9333EA,color:#3B0764"}
 
+TEMPLATE = Path(__file__).parent.parent / "templates/flowchart.md"
+FILLERS = re.findall(r"\{照抄[^{}]*\}", TEMPLATE.read_text(encoding="utf-8"))
+
 if len(sys.argv) != 2:
     sys.exit("用法：uv run --script scripts/check_flowchart.py <流程圖檔案的完整路徑>")
 path = Path(sys.argv[1])
@@ -50,7 +53,8 @@ for i, s in notes[1:]:
 counts = Counter()
 for i, s in enumerate(lines):
     match = re.fullmatch(SHAPES["decision"], s)
-    check(not re.search(r"\{[^{}]*\}", "" if match else re.sub(r'"[^"]*"', "", s)), i, "殘留填位文字")
+    bare = "" if match else re.sub(r'"[^"]*"', "", s)
+    check(not re.search(r"\{[^{}]*\}", bare) and not any(f in s for f in FILLERS), i, "殘留填位文字")
     if not s or not begin + 1 < i < stop: continue
     if s in STYLES:
         STYLES.remove(s)
