@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 MARK = "由 `skill-flowchart-generate` 依 `SKILL.md` 產生。這是給人看的摘要，完整內容以 `SKILL.md` 為準。"
-ID, TEXT = r"([A-Za-z][A-Za-z0-9_]*)", r'"(?!\s*")([^"`<]+)"'
+ID, TEXT = r"([A-Za-z][A-Za-z0-9_]*)", r'"(?!\s*")([^"`<>]+)"'
 PREFIX = {"step": "s", "call": "c", "decision": "d", "group": "p"}
 RESERVED = "end subgraph graph flowchart direction classdef class style linkstyle click call callback interpolate href default link tooltip acctitle accdescr td tb bt rl lr".split()
 SHAPES = {
@@ -50,7 +50,7 @@ for i, s in notes[1:]:
 counts = Counter()
 for i, s in enumerate(lines):
     match = re.fullmatch(SHAPES["decision"], s)
-    check(not re.search(r"\{[^{}]*\}", match[2] if match else s), i, "殘留填位文字")
+    check(not re.search(r"\{[^{}]*\}", "" if match else re.sub(r'"[^"]*"', "", s)), i, "殘留填位文字")
     if not s or not begin + 1 < i < stop: continue
     if s in STYLES:
         STYLES.remove(s)
@@ -74,7 +74,7 @@ for i, s in enumerate(lines):
         else:
             for group in stack: members[group].append(key)
     else:
-        check(False, i, f"不符合範本語法、文字為空，或文字含有反引號或 <：{s}")
+        check(False, i, f"不符合範本語法、文字為空，或文字含有反引號、<、>（改寫成 #60;、#62;）：{s}")
 for group in stack: check(False, nodes[group][1], f"{group} 缺少 end")
 check(not STYLES, stop, "缺少 " + "、".join(sorted(STYLES)))
 check("start" in nodes, begin + 1, "缺少 start")
