@@ -5,10 +5,10 @@
 ```mermaid
 flowchart TD
     start(["開始"])
-    {依原文列出步驟、判斷與呼叫，有分階段時用 subgraph 分組}
+    {原編號與動作原文、條件原文加「？」；一般框 s1、雙框 c1、判斷 d1、原階段標題 subgraph p1 各自依序編號}
     finish(["結束"])
 
-    {逐行連線，判斷的每條出線都標明條件}
+    {依起點順序逐行連線，判斷先標「是」再標「否」，具名分支照抄情況名稱}
 
     classDef step fill:#DBEAFE,stroke:#2563EB,color:#172554
     classDef decision fill:#FEF3C7,stroke:#B45309,color:#451A03

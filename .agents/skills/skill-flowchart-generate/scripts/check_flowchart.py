@@ -8,7 +8,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 MARK = "由 `skill-flowchart-generate` 依 `SKILL.md` 產生。這是給人看的摘要，完整內容以 `SKILL.md` 為準。"
-ID, TEXT = r"([A-Za-z][A-Za-z0-9_]*)", r'"(?!(?:\s|<br/>)*")((?:[^"`<]|<br/>)+)"'
+ID, TEXT = r"([A-Za-z][A-Za-z0-9_]*)", r'"(?!\s*")([^"`<]+)"'
+PREFIX = {"step": "s", "call": "c", "decision": "d", "group": "p"}
 RESERVED = "end subgraph graph flowchart direction classdef class style linkstyle click call callback interpolate href default link tooltip acctitle accdescr td tb bt rl lr".split()
 SHAPES = {
     "step": rf"{ID}\[{TEXT}\]:::step", "decision": rf"{ID}\{{{TEXT}\}}:::decision",
@@ -46,6 +47,7 @@ notes = [(i, s) for i, s in enumerate(lines) if i > stop and s]
 check(len(notes) > 1 and notes[0][1] == "## 原文沒寫清楚的地方", notes[0][0] if notes else stop + 1, "缺少疑義標題或內容")
 for i, s in notes[1:]:
     check((len(notes) == 2 and s == "無") or re.match(r"(?:[-*+]|\d+\.)\s+\S", s), i, "請逐項列出疑義或寫「無」")
+counts = Counter()
 for i, s in enumerate(lines):
     match = re.fullmatch(SHAPES["decision"], s)
     check(not re.search(r"\{[^{}]*\}", match[2] if match else s), i, "殘留填位文字")
@@ -58,6 +60,12 @@ for i, s in enumerate(lines):
         edges.append((i, *edge.groups()))
     elif node := next(((k, m[1]) for k, pat in SHAPES.items() if (m := re.fullmatch(pat, s))), None):
         kind, key = node
+        if kind in PREFIX:
+            counts[kind] += 1
+            expected = f"{PREFIX[kind]}{counts[kind]}"
+            check(key == expected, i, f"代號 {key} 應為 {expected}")
+        if kind == "decision":
+            check(match[2].endswith("？"), i, f"{key} 的判斷文字須以「？」結尾")
         check(key.lower() not in RESERVED and (key not in ("start", "finish") or key == kind), i, f"保留字 {key}")
         check(key not in nodes, i, f"重複宣告 {key}")
         nodes[key] = kind, i
@@ -70,12 +78,12 @@ for i, s in enumerate(lines):
 for group in stack: check(False, nodes[group][1], f"{group} 缺少 end")
 check(not STYLES, stop, "缺少 " + "、".join(sorted(STYLES)))
 check("start" in nodes, begin + 1, "缺少 start")
-adj, outgoing = defaultdict(set), Counter()
+adj, outgoing = defaultdict(set), defaultdict(list)
 for i, a, label, b in edges:
     for key in (a, b): check(key in nodes, i, f"未宣告 {key}")
     check(a != "finish", i, "finish 不可有出線")
     check(nodes.get(a, (None,))[0] != "decision" or label, i, f"{a} 的出線缺少條件")
-    outgoing[a] += 1
+    outgoing[a].append(label)
     for source in members.get(a) or [a]:
         adj[source].add((members.get(b) or [b])[0])
 seen, todo = set(), {"start"}
@@ -88,8 +96,12 @@ for key, (kind, i) in nodes.items():
     else:
         check(key in seen, i, f"從 start 無法到達 {key}")
         check(key == "finish" or outgoing[key], i, f"{key} 缺少出線")
-        check(kind != "decision" or outgoing[key] >= 2, i, f"{key} 至少需要兩條出線")
-counts = Counter(kind for kind, _ in nodes.values())
+        if kind == "decision":
+            labels = outgoing[key]
+            if "是" in labels or "否" in labels:
+                check(len(labels) == 2 and set(labels) == {"是", "否"}, i, f"{key} 必須恰有「是」「否」各一條出線")
+            else:
+                check(len(labels) >= 2, i, f"{key} 至少需要兩條出線")
 total = sum(counts[kind] for kind in ("step", "decision", "call"))
 check(total <= 30, begin + 1, f"共 {total} 格，超過 30 格，請合併相連的步驟")
 if errors:

@@ -5,49 +5,46 @@
 ```mermaid
 flowchart TD
     start(["開始"])
-    subgraph p1["Phase 1：讀懂流程"]
+    subgraph p1["Phase 1 -- 讀懂流程"]
         s1["1-1 讀取目標 Skill 的 SKILL.md"]:::step
-        d1{"1-1 是否由引用檔案說明整段流程？"}:::decision
-        s2["1-1 讀取該引用檔案"]:::step
-        s3["1-2 依解析規則找出步驟、判斷、跳轉與結束點"]:::step
+        s2["1-2 依流程解析規則，找出主流程的步驟、判斷、跳轉與結束"]:::step
     end
-    subgraph p2["Phase 2：畫出流程圖"]
-        d2{"2-1 references/flowchart.md 是否已存在？"}:::decision
-        s4["2-1 讀取既有流程圖"]:::step
-        d3{"2-1 既有圖是否由本 Skill 產生？"}:::decision
-        d6{"2-1 使用者是否同意覆寫？"}:::decision
-        s6["2-2 複製範本並參照範例填寫，存到預設或指定位置"]:::step
-        c1[["2-3 用 uv 執行 check_flowchart.py 檢查流程圖"]]:::tool
-        d4{"2-4 腳本是否回報錯誤？"}:::decision
+    subgraph p2["Phase 2 -- 畫出流程圖"]
+        d1{"2-1 目標 Skill 的 references/flowchart.md 已存在？"}:::decision
+        s3["2-1 讀取它"]:::step
+        d2{"2-1 不是由本 Skill 產生？"}:::decision
+        s4["2-1 先取得使用者同意"]:::step
+        d3{"2-1 使用者不同意？"}:::decision
+        s5["2-2 複製流程圖範本，參考填好的範例，依用字與畫法規則填寫，存成目標 Skill 的 references/flowchart.md"]:::step
+        c1[["2-3 在本 Skill 的資料夾用 scripts/check_flowchart.py 檢查流程圖"]]:::tool
+        d4{"2-4 腳本回報錯誤？"}:::decision
     end
-    subgraph p3["Phase 3：對照原文"]
-        s7["3-1 重讀流程圖與目標 Skill 的流程原文"]:::step
-        s8["3-2 從原文逐步核對圖，再逐格對回原文"]:::step
-        d5{"3-2 是否有漏畫、多畫或接錯？"}:::decision
+    subgraph p3["Phase 3 -- 對照原文"]
+        s6["3-1 重讀流程圖與目標 Skill 的流程原文"]:::step
+        s7["3-2 從原文的主流程逐步對到圖上，再從圖上逐格對回原文，確認沒有漏畫、多畫或接錯，並核對用字符合用字與畫法規則"]:::step
+        d5{"3-2 有不符？"}:::decision
     end
     finish(["結束"])
 
     start --> s1
-    s1 --> d1
-    d1 -->|"是"| s2
-    d1 -->|"否"| s3
-    s2 --> s3
+    s1 --> s2
+    s2 --> d1
+    d1 -->|"是"| s3
+    d1 -->|"否"| s5
     s3 --> d2
-    d2 -->|"已存在"| s4
-    d2 -->|"不存在"| s6
+    d2 -->|"是"| s4
+    d2 -->|"否"| s5
     s4 --> d3
-    d3 -->|"是"| s6
-    d3 -->|"否"| d6
-    d6 -->|"同意"| s6
-    d6 -->|"不同意"| finish
-    s6 --> c1
+    d3 -->|"是"| finish
+    d3 -->|"否"| s5
+    s5 --> c1
     c1 --> d4
-    d4 -->|"有，依錯誤訊息修正"| s6
-    d4 -->|"沒有"| s7
-    s7 --> s8
-    s8 --> d5
-    d5 -->|"有，回去修圖"| s6
-    d5 -->|"沒有"| finish
+    d4 -->|"是"| s5
+    d4 -->|"否"| s6
+    s6 --> s7
+    s7 --> d5
+    d5 -->|"是"| s5
+    d5 -->|"否"| finish
 
     classDef step fill:#DBEAFE,stroke:#2563EB,color:#172554
     classDef decision fill:#FEF3C7,stroke:#B45309,color:#451A03
